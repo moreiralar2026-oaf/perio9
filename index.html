@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado Periodontia — 100 Questões</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__probe" aria-hidden="true">
+        <svg viewBox="0 0 24 100" class="probe-icon">
+          <line x1="12" y1="2" x2="12" y2="98" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <g stroke="currentColor" stroke-width="2">
+            <line x1="6" y1="20" x2="18" y2="20"/>
+            <line x1="6" y1="35" x2="18" y2="35"/>
+            <line x1="6" y1="50" x2="18" y2="50"/>
+            <line x1="6" y1="65" x2="18" y2="65"/>
+            <line x1="6" y1="80" x2="18" y2="80"/>
+          </g>
+        </svg>
+      </span>
+      <div>
+        <h1 class="sidebar__title">Simulado de Periodontia</h1>
+        <p class="sidebar__subtitle">Controle de Biofilme — 100 questões</p>
+      </div>
+    </div>
+
+    <div class="sidebar__score" id="sidebarScore">
+      <div class="score-ring" id="scoreRing">
+        <svg viewBox="0 0 100 100" class="score-ring__svg">
+          <circle cx="50" cy="50" r="44" class="score-ring__bg"/>
+          <circle cx="50" cy="50" r="44" class="score-ring__fg" id="scoreRingFg"/>
+        </svg>
+        <div class="score-ring__label">
+          <span class="score-ring__value" id="scoreValue">0</span>
+          <span class="score-ring__total">/100</span>
+        </div>
+      </div>
+      <p class="sidebar__progress-label" id="progressLabel">0 respondidas</p>
+    </div>
+
+    <nav class="sidebar__modules" id="moduleNav" aria-label="Navegação por módulo">
+      <!-- gerado via JS -->
+    </nav>
+
+    <div class="sidebar__footer">
+      <button class="btn btn--ghost" id="reviewBtn" type="button">Revisar erros</button>
+      <button class="btn btn--ghost btn--danger" id="resetBtn" type="button">Reiniciar simulado</button>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main class="main">
+
+    <header class="main__header">
+      <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Abrir navegação de módulos" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="main__header-info">
+        <p class="eyebrow" id="moduleLabel">Estágio 1 · Etiologia e Löe (1965)</p>
+        <h2 class="question-counter" id="questionCounter">Questão 1 de 100</h2>
+      </div>
+      <div class="main__nav-buttons">
+        <button class="btn btn--icon" id="prevBtn" type="button" aria-label="Questão anterior">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn btn--icon" id="nextBtn" type="button" aria-label="Próxima questão">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="question-card" id="questionCard">
+      <div class="question-card__bar">
+        <span class="question-card__id" id="questionId">Q01</span>
+        <span class="question-card__tag" id="questionTag">Banco original do guia</span>
+      </div>
+
+      <h3 class="question-card__stem" id="questionStem"><!-- stem --></h3>
+
+      <div class="question-card__options" id="optionsList" role="radiogroup" aria-label="Alternativas">
+        <!-- gerado via JS -->
+      </div>
+
+      <div class="question-card__actions">
+        <button class="btn btn--text" id="hintBtn" type="button" aria-expanded="false">
+          Ver dica
+        </button>
+        <button class="btn btn--primary" id="confirmBtn" type="button" disabled>
+          Confirmar resposta
+        </button>
+      </div>
+
+      <div class="hint-box" id="hintBox" hidden>
+        <p class="hint-box__label">Dica</p>
+        <p id="hintText"></p>
+      </div>
+
+      <div class="feedback-box" id="feedbackBox" hidden>
+        <div class="feedback-box__header">
+          <span class="feedback-box__icon" id="feedbackIcon" aria-hidden="true"></span>
+          <span class="feedback-box__status" id="feedbackStatus"></span>
+        </div>
+        <p class="feedback-box__label">Comentário</p>
+        <p id="feedbackComment"></p>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ========== RESULT MODAL ========== -->
+<div class="modal-overlay" id="resultOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <h2 id="resultTitle" class="modal__title">Simulado concluído</h2>
+    <div class="modal__score">
+      <span class="modal__score-value" id="finalScore">0</span>
+      <span class="modal__score-total">/ 100</span>
+    </div>
+    <div class="modal__breakdown" id="moduleBreakdown">
+      <!-- gerado via JS -->
+    </div>
+    <div class="modal__actions">
+      <button class="btn btn--ghost" id="modalReviewBtn" type="button">Revisar erros</button>
+      <button class="btn btn--primary" id="modalCloseBtn" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
